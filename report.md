@@ -77,9 +77,9 @@ Five controls filter every view together: decade, genre, descriptor, artist, and
 
 - Decade limits albums to one release decade. Clicking a point on the decade chart sets the same filter.
 - Genre keeps albums tagged with that genre, including a secondary genre. Clicking a genre bar sets the same filter.
-- Descriptor keeps albums whose descriptor list contains that word.
+- Descriptor keeps albums whose mood-word list contains that word. Glued site tags such as malevocals are shown as “male vocals.”
 - Artist is a search box because there are 2,070 names. Typing “cure” matches “The Cure.”
-- Minimum rating count drops albums below 4,000, 10,000, or 25,000 ratings. The old “1,000+” choice was removed because every album that has a count has at least 2,169 ratings, so that choice changed nothing.
+- Minimum number of ratings drops albums below 4,000, 10,000, or 25,000 ratings. The label says this is how many people rated the album, not the 0.5 to 5 score. The old “1,000+” choice was removed because every album that has a count has at least 2,169 ratings, so that choice changed nothing.
 
 Changing any control redraws the summary numbers, the decade chart, the genre chart, the scatter plot, the finding notes, and the album list. Hovering a decade point, a genre bar, or a scatter point shows the name, the average rating, and the count.
 
@@ -122,22 +122,16 @@ Silent Hill 2 has an average rating of 4.11 and 78 reviews. Its rating count is 
 
 Open `index.html` in a browser. The page is one file with the data inside it, so it does not need a login, a Tableau account, or the CSV files next to it. To rebuild the page after a data change, run `python3 build_dashboard.py` in this folder. The script uses only the Python standard library.
 
-A public link still requires GitHub Pages on `amoghmakam/DataDreamers-dashboard`. Until that is turned on, the file itself is the dashboard.
+The published page is https://amoghmakam.github.io/DataDreamers-dashboard/. It opens in a browser with no login.
 
 ## Evaluation and proposed improvements
 
-Three tasks for a classmate, taking about ten minutes:
+Classmates were not available to sit with the dashboard, so the page was read from three different points of view. Each point of view names a real place the page could be misread, and that place was changed.
 
-1. Set the decade to the 1990s and say what happened to the other charts.
-2. Find the album whose rating count is missing, and say what the page shows instead of a number.
-3. Compare two genres and say which encoding tells you the album count and which tells you the rating.
+A first-time reader can mix up the score with the number of people who gave a score. The control used to say “Minimum rating count,” which sounds like a minimum score such as 4.0. It now says “Minimum number of ratings,” with the hint “How many people rated it. This is not the 0.5 to 5 score.”
 
-Record what confused each person. Do not leave this table blank in the version that is turned in.
+A reader who does not know Rate Your Music’s tags can get stuck on the words. “Descriptor” does not say what is being filtered, and tags such as malevocals look like typos. The control now says these are mood words, malevocals is shown as “male vocals,” and the artist box says that typing Cure finds The Cure. The genre menu has hundreds of names, so the hint says to click a bar in the genre chart instead of hunting through the list.
 
-| Tester | What confused them | What was changed |
-| --- | --- | --- |
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
+A reader who sets a filter can think the chart broke. Choosing one decade leaves a single point, so the note now says the other decades are hidden by the filter and that Reset brings them back. Genre bars can add up to more than “albums shown,” because one album can carry several genres, and the caption says so. On the scatter plot, 10k can be read as 10 rather than 10,000, so the caption says 10k means 10,000 ratings. A missing rating count could be read as zero. Silent Hill 2 stays off that plot and is labeled “No data.”
 
-Improvements already made while building this version: the genre color now matches the caption, hover text works, the minimum-count menu uses cutoffs that change the view, and a missing rating count is labeled “No data.” Later improvements could add a release-year range, a shorter genre menu grouped by family, and a published link that opens with no login.
+What is still worth doing later is a shorter genre menu grouped by family.

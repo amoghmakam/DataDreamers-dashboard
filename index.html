@@ -17,6 +17,7 @@
   header p { margin:0; color:#e4eef8; font-size:16px; max-width:920px; line-height:1.5; }
   .controls { margin:18px 0 8px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px 18px; display:flex; flex-wrap:wrap; gap:14px; align-items:end; }
   label { font-size:12px; font-weight:750; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+  label .hint { font-weight:500; font-size:11px; max-width:230px; line-height:1.35; }
   select, input[type="search"] { min-width:160px; border:1px solid #bfcbd9; border-radius:8px; padding:9px 10px; color:var(--ink); background:#fff; font-size:14px; }
   input[type="search"] { min-width:200px; }
   button, select, input { font-family:inherit; }
@@ -69,16 +70,20 @@
       <select id="decade"><option value="All">All decades</option></select>
     </label>
     <label>Genre
+      <span class="hint">Long menu. Click a bar in the genre chart, or scroll the list.</span>
       <select id="genre"><option value="All">All genres</option></select>
     </label>
     <label>Descriptor
+      <span class="hint">Mood words from the site, such as melancholic.</span>
       <select id="descriptor"><option value="All">All descriptors</option></select>
     </label>
     <label>Artist
-      <input id="artist" type="search" list="artistList" placeholder="Type a name" autocomplete="off">
+      <span class="hint">Part of a name works. Cure finds The Cure.</span>
+      <input id="artist" type="search" list="artistList" placeholder="Try Cure or Radiohead" autocomplete="off">
       <datalist id="artistList"></datalist>
     </label>
-    <label>Minimum rating count
+    <label>Minimum number of ratings
+      <span class="hint">How many people rated it. This is not the 0.5 to 5 score.</span>
       <select id="minRatings">
         <option value="0">No minimum</option>
         <option value="4000">4,000+</option>
@@ -110,14 +115,14 @@
   <section class="grid">
     <article class="card">
       <h2>Genre presence and average rating</h2>
-      <p class="explain">Bar length is the number of albums tagged with that genre. Color repeats the average rating, and the number is also printed. Click a bar to filter every view to that genre.</p>
+      <p class="explain">Bar length is the number of albums tagged with that genre. One album can have several genres, so these counts can add up to more than the number of albums shown. Color repeats the average rating, and both numbers are printed. Click a bar to filter every view to that genre.</p>
       <p class="finding" id="genreNote"></p>
       <canvas id="genreChart" aria-label="Genres by album count and average rating"></canvas>
-      <div class="legend"><span><i class="swatch"></i>Lower average to higher average</span><span>Count and rating are also written as numbers</span></div>
+      <div class="legend"><span><i class="swatch"></i>Light blue is a lower average, dark blue is a higher average</span></div>
     </article>
     <article class="card">
       <h2>Audience attention versus average rating</h2>
-      <p class="explain">Each point is an album. The horizontal axis is a log scale because rating counts cover a wide range. Hover a point for the album name.</p>
+      <p class="explain">Each point is an album. The horizontal axis is a log scale: 10k means 10,000 ratings, and each step is about ten times the one before it. A missing rating count is not drawn as zero. Hover a point for the album name.</p>
       <p class="finding" id="scatterNote"></p>
       <canvas id="scatterChart" aria-label="Rating count versus average rating"></canvas>
       <div class="legend"><span><i class="dot"></i>Album with a rating count</span></div>
@@ -148,6 +153,7 @@ const DATA = {"albums":[{"position":1,"release_name":"OK Computer","artist_name"
 const ALBUMS = DATA.albums;
 const $ = id => document.getElementById(id);
 const fmt = n => Number(n).toLocaleString("en-US");
+const prettyDescriptor = value => ({ malevocals: "male vocals", femalevocals: "female vocals" })[value] || value;
 const albumWord = n => `${fmt(n)} album${n === 1 ? "" : "s"}`;
 const avg = values => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const unique = values => [...new Set(values)];
@@ -170,7 +176,7 @@ function setup() {
   const descriptorCounts = {};
   ALBUMS.forEach(album => album.descriptors.forEach(descriptor => { descriptorCounts[descriptor] = (descriptorCounts[descriptor] || 0) + 1; }));
   Object.entries(descriptorCounts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([descriptor, count]) => {
-    $("descriptor").insertAdjacentHTML("beforeend", `<option value="${esc(descriptor)}">${esc(descriptor)} (${fmt(count)})</option>`);
+    $("descriptor").insertAdjacentHTML("beforeend", `<option value="${esc(descriptor)}">${esc(prettyDescriptor(descriptor))} (${fmt(count)})</option>`);
   });
   unique(ALBUMS.map(album => album.artist_name)).sort((a, b) => a.localeCompare(b)).forEach(artist => {
     $("artistList").insertAdjacentHTML("beforeend", `<option value="${esc(artist)}"></option>`);
@@ -231,7 +237,7 @@ function updateStatus(data) {
   const parts = [`${fmt(data.length)} albums`];
   if ($("decade").value !== "All") parts.push($("decade").value);
   if ($("genre").value !== "All") parts.push($("genre").value);
-  if ($("descriptor").value !== "All") parts.push($("descriptor").value);
+  if ($("descriptor").value !== "All") parts.push(prettyDescriptor($("descriptor").value));
   if ($("artist").value.trim()) parts.push($("artist").value.trim());
   const minimum = Number($("minRatings").value);
   if (minimum) parts.push(`${fmt(minimum)}+ ratings`);
@@ -291,8 +297,13 @@ function drawTime(data) {
     return;
   }
   const best = rows.slice().sort((a, b) => b.avg - a.avg)[0];
-  let note = `${best.decade} has the highest average rating in this selection (${best.avg.toFixed(2)} from ${albumWord(best.n)}).`;
-  if (best.n < 50) note += " That decade includes relatively few albums, so the average is less stable.";
+  let note;
+  if (rows.length === 1) {
+    note = `Only the ${best.decade} are shown, because the decade filter is on. The average is ${best.avg.toFixed(2)} from ${albumWord(best.n)}. Reset filters to compare the other decades.`;
+  } else {
+    note = `${best.decade} has the highest average rating in this selection (${best.avg.toFixed(2)} from ${albumWord(best.n)}).`;
+    if (best.n < 50) note += " That decade includes relatively few albums, so the average is less stable.";
+  }
   $("timeNote").textContent = note;
 
   const values = rows.map(row => row.avg);
