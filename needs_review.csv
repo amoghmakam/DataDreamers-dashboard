@@ -1,0 +1,36 @@
+position,release_name,artist_name,column,original_value,new_value,reason
+1798,76:14:00,Global Communication,release_name,76:14:00,76:14,Title changed by Excel auto-formatting (time or percent)
+2166,99.90%,Kaytranada,release_name,99.90%,99.9%,Title changed by Excel auto-formatting (time or percent)
+633,Lust for Life,Iggy Pop,primary_genres,,Unknown,Missing primary genre
+3419,Delaware,Drop Nineteens,rating_count,-3065,3065,Negative count (sign flipped)
+1546,Silent Hill 2,山岡晃 [Akira Yamaoka],review_count,,78,Value was shifted into rating_count; moved back to review_count
+1546,Silent Hill 2,山岡晃 [Akira Yamaoka],rating_count,78,,Breaks the rating_count order (should be between the rows above and below); set to blank
+131,Untrue,Burial,release_date,11/5/207,2007-11-05,"3-digit year typo corrected and stored as YYYY-MM-DD"
+111,Siamese Dream,Smashing Pumpkins,artist_name,Smashing Pumpkins,The Smashing Pumpkins,Artist name written a different way
+572,The Fat of the Land,Prodigy,artist_name,Prodigy,The Prodigy,Artist name written a different way
+773,Monster Movie,The Can,artist_name,The Can,Can,Artist name written a different way
+817,More,The Pink Floyd,artist_name,The Pink Floyd,Pink Floyd,Artist name written a different way
+876,Third,Soft Machine,artist_name,Soft Machine,The Soft Machine,Artist name written a different way
+938,I'm in Your Mind Fuzz,King Gizzard & the Lizard Wizard,artist_name,King Gizzard & the Lizard Wizard,King Gizzard & The Lizard Wizard,Artist name written a different way
+949,Wish,Cure,artist_name,Cure,The Cure,Artist name written a different way
+963,Gish,Smashing Pumpkins,artist_name,Smashing Pumpkins,The Smashing Pumpkins,Artist name written a different way
+1376,Smash,Offspring,artist_name,Offspring,The Offspring,Artist name written a different way
+1393,One Hot Minute,The Red Hot Chili Peppers,artist_name,The Red Hot Chili Peppers,Red Hot Chili Peppers,Artist name written a different way
+1547,Meet the Residents,Residents,artist_name,Residents,The Residents,Artist name written a different way
+1954,Africa / Brass,The John Coltrane Quartet,artist_name,The John Coltrane Quartet,John Coltrane Quartet,Artist name written a different way
+2078,Ire Works,Dillinger Escape Plan,artist_name,Dillinger Escape Plan,The Dillinger Escape Plan,Artist name written a different way
+2126,Miles Smiles,Miles Davis Quintet,artist_name,Miles Davis Quintet,The Miles Davis Quintet,Artist name written a different way
+2230,A Storm in Heaven,Verve,artist_name,Verve,The Verve,Artist name written a different way
+2556,Quarters!,King Gizzard & the Lizard Wizard,artist_name,King Gizzard & the Lizard Wizard,King Gizzard & The Lizard Wizard,Artist name written a different way
+2633,Easter Everywhere,13th Floor Elevators,artist_name,13th Floor Elevators,The 13th Floor Elevators,Artist name written a different way
+2985,Oddments,King Gizzard & the Lizard Wizard,artist_name,King Gizzard & the Lizard Wizard,King Gizzard & The Lizard Wizard,Artist name written a different way
+3052,Zeitgeist,Smashing Pumpkins,artist_name,Smashing Pumpkins,The Smashing Pumpkins,Artist name written a different way
+3077,Freaky Styley,The Red Hot Chili Peppers,artist_name,The Red Hot Chili Peppers,Red Hot Chili Peppers,Artist name written a different way
+3130,The Red Hot Chili Peppers,The Red Hot Chili Peppers,artist_name,The Red Hot Chili Peppers,Red Hot Chili Peppers,Artist name written a different way
+3223,The Uplift Mofo Party Plan,The Red Hot Chili Peppers,artist_name,The Red Hot Chili Peppers,Red Hot Chili Peppers,Artist name written a different way
+3515,Relaxin' With the Miles Davis Quintet,Miles Davis Quintet,artist_name,Miles Davis Quintet,The Miles Davis Quintet,Artist name written a different way
+3718,Tyranny and Mutation,The Blue Öyster Cult,artist_name,The Blue Öyster Cult,Blue Öyster Cult,Artist name written a different way
+3795,Holiday,Magnetic Fields,artist_name,Magnetic Fields,The Magnetic Fields,Artist name written a different way
+4121,Don't Wake Me Up,Microphones,artist_name,Microphones,The Microphones,Artist name written a different way
+4605,Zaireeka,Flaming Lips,artist_name,Flaming Lips,The Flaming Lips,Artist name written a different way
+4897,Deconstruction,Devin Townsend Project,artist_name,Devin Townsend Project,The Devin Townsend Project,Artist name written a different way
